@@ -51,4 +51,27 @@ commit dentro de su entrada de bitacora.
 - Siguiente paso: Configuracion base del nodo.
 
 
+## Sesiones 05,06,07,08,09 - (3/11/26 - 01/12/26)
+
+- Objetivo: Configuración base del nodo
+- Acciones realizadas:
+  - Identifiqué el almacenamiento del nodo (`sda` de 80,5 GB con LVM: `pve-root`, `pve-swap` y thin pool `pve-data`) y lo relacioné con `local` y `local-lvm`.
+  - Creé `copias-pi` y añadí un segundo disco de 20 GiB como `copias-disco` para las copias.
+  - Comprobé la red (`vmbr0` 10.0.2.15/24 y `vmbr1` 192.168.56.10/24) y ejecuté `apt update`.
+  - Probé el acceso limitado con `alumno-lectura@pve` y el rol `AulaLectura`, y actualicé la tabla de recursos.
+- Decisiones y motivos:
+  - Los discos de las máquinas irán en `local-lvm` y las ISOs en `local`, porque un pool thin no guarda archivos ISO.
+  - Reduje los discos de `srv-aso` (10 GB) y `cli-linux` (8 GB) para que quepan en el thin pool con margen.
+  - Las copias van separadas del disco del sistema, en `copias-disco`.
+- Pruebas y resultados:
+  - `pvesm status`, `df -h` y `lsblk` coinciden con el panel.
+  - `copias-disco` sigue montado tras reiniciar, con 19 GB libres.
+  - `apt update` resuelve y descarga de Debian.
+  - El usuario `alumno-lectura@pve` puede ver `status`, pero `syslog` da 403. Sin permiso, `status` se rechaza.
+- Documentos o evidencias: [Instalación y configuración base](03-instalacion-proxmox.md), [Diagrama de red](02-diagrama-red.md).
+- Incidencias y solucion o estado pendiente:
+  - El gateway de `vmbr0` era `10.0.2.2` y no daba salida. Lo cambié a `10.0.2.1` y lo guardé en `/etc/network/interfaces`.
+- Siguiente paso: Crear una base Linux ligera que pueda reutilizar para el servidor y el cliente.
+
+
 [Volver al indice](../README.md)
